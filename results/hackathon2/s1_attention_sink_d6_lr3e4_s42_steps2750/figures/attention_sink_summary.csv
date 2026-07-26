@@ -1,0 +1,4 @@
+method,explicit_kernel,learnable_sink,steps,wall_seconds,exit_status,val_ce,val_bpb,mean_tok_s,median_tok_s,mean_mfu,median_dt_ms,params_b
+A0 Fused MHA,False,False,2750,1658,0,4.2168,1.3769,220813.70909090908,221888.0,8.082818181818181,590.5,0.04
+S0 Explicit MHA,True,False,2750,1696,0,4.3696,1.4264,215805.22727272726,215660.0,7.899181818181818,608.0,0.04
+S1 MHA + Sink,True,True,2750,1691,0,4.3914,1.4335,215384.15454545454,216039.5,7.883272727272727,607.0,0.04
