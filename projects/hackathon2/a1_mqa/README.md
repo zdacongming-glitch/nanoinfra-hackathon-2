@@ -75,3 +75,18 @@ A1 advances to the fixed-wall-clock stage if either:
 
 If the BPB difference is smaller than 0.005, repeat the comparison with seed 43
 before making a strong architectural claim.
+
+## Result
+
+| Metric | A0 MHA | A1 MQA | A1 minus A0 |
+|---|---:|---:|---:|
+| Validation CE | 4.2168 | 4.2456 | +0.0288 |
+| Validation BPB | 1.3769 | 1.3863 | +0.0094 |
+| Wall time | 1,658 s | 1,666 s | +8 s |
+| Mean tokens/s | 220,814 | 219,720 | -1,094 |
+| Mean MFU | 8.08% | 7.67% | -0.41 points |
+
+A1 completed successfully but did not meet the advancement rule: BPB was worse
+by more than 0.005 and throughput did not improve. Standard MQA is therefore not
+selected for the fixed-wall-clock stage. This result does not test DeepSeek V4's
+shared `K=V` projection, which remains the subject of A2.
