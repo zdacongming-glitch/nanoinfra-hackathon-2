@@ -1,0 +1,13 @@
+diff --git a/modalities/text/data_source.py b/modalities/text/data_source.py
+index cdb9259..775e6ef 100644
+--- a/modalities/text/data_source.py
++++ b/modalities/text/data_source.py
+@@ -21,7 +21,7 @@ from modalities.text.fineweb import token_data_loader
+ # ---------------------------------------------------------------------------
+ 
+ TEXT_RECIPE = SequenceRecipe(
+-    template=['bos', 'text_start', 'text_tokens', 'text_end', 'eos'],
++    template=['text_tokens'],
+     supervise='all',
+ )
+ 

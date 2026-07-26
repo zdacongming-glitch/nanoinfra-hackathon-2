@@ -27,3 +27,7 @@ outputs/*
 
 # --- OS ---
 .DS_Store
+
+# --- Local credentials ---
+id_ed25519_remote_gpu
+id_ed25519_remote_gpu.pub

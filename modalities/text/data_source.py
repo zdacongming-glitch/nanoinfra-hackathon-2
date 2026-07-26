@@ -21,7 +21,7 @@ from modalities.text.fineweb import token_data_loader
 # ---------------------------------------------------------------------------
 
 TEXT_RECIPE = SequenceRecipe(
-    template=['bos', 'text_start', 'text_tokens', 'text_end', 'eos'],
+    template=['text_tokens'],
     supervise='all',
 )
 
