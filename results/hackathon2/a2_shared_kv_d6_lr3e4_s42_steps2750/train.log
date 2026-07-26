@@ -1,0 +1,188 @@
+================================================================================
+train_text — text pretraining on the assembled core (modalities/text)
+================================================================================
+
+Loading tokenizer + assembling VocabLayout from modalities/...
+  layout ranges={0: (0, 32750), 2: (32750, 32768)} -> vocab_size=32768, n_token_types=3
+
+Assembling d6 SharedKVGPT (dim=384, heads=3, vocab=32768)...
+Distributed training: world_size=2
+Creating trunk: SharedKVGPT, 6 layers, 384 hidden dims
+Injected LigerLMHead (fused CE) into the head
+Wrapping trunk + head with FSDP
+Model parameters: 0.03B
+Compiling trunk (JIT on first forward)...
+TextDataSource initialized:
+  sequence_len=512, text_len=512
+  buffer_batch_size=32, split=train
+  recipe template=['text_tokens']
+MixedDataLoader initialized:
+  batch_size=16, sequence_len=512
+  supervision=NextTokenPrediction
+  source[0] type=text, weight=1.0000, budget=268,435,456 tokens
+  total_budget=268,435,456 tokens
+
+Building MixedDataLoader (1 source(s))...
+TextDataSource initialized:
+  sequence_len=512, text_len=512
+  buffer_batch_size=32, split=train
+  recipe template=['text_tokens']
+MixedDataLoader initialized:
+  batch_size=16, sequence_len=512
+  supervision=NextTokenPrediction
+  source[0] type=text, weight=1.0000, budget=268,435,456 tokens
+  total_budget=268,435,456 tokens
+Creating optimizers...
+Scaling the LR for the AdamW parameters ∝1/√(384/768) = 1.414214
+Using AdamW optimizer for matrix parameters (lr=0.0003, betas=(0.9, 0.95), wd=0.01)
+Creating trainer...
+Starting training...
+
+
+================================================================================
+Training Configuration
+================================================================================
+Max steps: 2750
+Batch configuration:
+  Device batch size: 16
+  Sequence length: 512
+  World size: 2
+  Grad accum steps: 8
+  Total batch size: 131072 tokens
+Learning rate schedule:
+  lr_max: 0.0003
+  scheduler: linear
+  warmup_steps: 0
+  warmdown_ratio: 0.2
+  final_lr_frac: 0.0
+Performance:
+  GPU type: RTX 5090
+  Promised FLOPS: 4.190000e+14
+  Estimated FLOPs per token: 1.445138e+08
+  Evaluation: 1 evaluators, schedules=['eval_at<1 steps>']
+================================================================================
+
+wandb disabled (config['wandb']['enabled'] = False)
+
+Step 00000/02750 (  0.0%) | loss: 10.397208 | grad_norm: 0.1973 | lrm: 1.00 | dt: 3108ms | tok/s: 42,166 | mfu: 1.45% | total time: 0.05m
+Step 00025/02750 (  0.9%) | loss: 6.790158 | grad_norm: 0.3047 | lrm: 1.00 | dt: 580ms | tok/s: 225,839 | mfu: 7.79% | total time: 0.30m
+Step 00050/02750 (  1.8%) | loss: 6.279937 | grad_norm: 0.4355 | lrm: 1.00 | dt: 544ms | tok/s: 241,055 | mfu: 8.31% | total time: 0.54m
+Step 00075/02750 (  2.7%) | loss: 6.065855 | grad_norm: 0.2676 | lrm: 1.00 | dt: 618ms | tok/s: 212,256 | mfu: 7.32% | total time: 0.79m
+Step 00100/02750 (  3.6%) | loss: 5.867163 | grad_norm: 0.3438 | lrm: 1.00 | dt: 572ms | tok/s: 228,973 | mfu: 7.90% | total time: 1.04m
+Step 00125/02750 (  4.5%) | loss: 5.732966 | grad_norm: 0.3867 | lrm: 1.00 | dt: 572ms | tok/s: 229,203 | mfu: 7.91% | total time: 1.28m
+Step 00150/02750 (  5.5%) | loss: 5.615800 | grad_norm: 0.4395 | lrm: 1.00 | dt: 582ms | tok/s: 225,081 | mfu: 7.76% | total time: 1.53m
+Step 00175/02750 (  6.4%) | loss: 5.501743 | grad_norm: 0.4668 | lrm: 1.00 | dt: 604ms | tok/s: 216,872 | mfu: 7.48% | total time: 1.78m
+Step 00200/02750 (  7.3%) | loss: 5.474234 | grad_norm: 0.4570 | lrm: 1.00 | dt: 609ms | tok/s: 215,393 | mfu: 7.43% | total time: 2.02m
+Step 00225/02750 (  8.2%) | loss: 5.411591 | grad_norm: 0.4199 | lrm: 1.00 | dt: 609ms | tok/s: 215,401 | mfu: 7.43% | total time: 2.27m
+Step 00250/02750 (  9.1%) | loss: 5.330171 | grad_norm: 0.5742 | lrm: 1.00 | dt: 573ms | tok/s: 228,550 | mfu: 7.88% | total time: 2.52m
+Step 00275/02750 ( 10.0%) | loss: 5.282702 | grad_norm: 0.3867 | lrm: 1.00 | dt: 565ms | tok/s: 231,856 | mfu: 8.00% | total time: 2.77m
+Step 00300/02750 ( 10.9%) | loss: 5.286857 | grad_norm: 0.4941 | lrm: 1.00 | dt: 618ms | tok/s: 212,121 | mfu: 7.32% | total time: 3.02m
+Step 00325/02750 ( 11.8%) | loss: 5.240635 | grad_norm: 0.4629 | lrm: 1.00 | dt: 575ms | tok/s: 227,902 | mfu: 7.86% | total time: 3.27m
+Step 00350/02750 ( 12.7%) | loss: 5.215254 | grad_norm: 0.4668 | lrm: 1.00 | dt: 599ms | tok/s: 218,772 | mfu: 7.55% | total time: 3.52m
+Step 00375/02750 ( 13.6%) | loss: 5.211073 | grad_norm: 0.6328 | lrm: 1.00 | dt: 579ms | tok/s: 226,345 | mfu: 7.81% | total time: 3.77m
+Step 00400/02750 ( 14.5%) | loss: 5.187688 | grad_norm: 0.4355 | lrm: 1.00 | dt: 672ms | tok/s: 195,020 | mfu: 6.73% | total time: 4.01m
+Step 00425/02750 ( 15.5%) | loss: 5.143864 | grad_norm: 0.5977 | lrm: 1.00 | dt: 546ms | tok/s: 240,156 | mfu: 8.28% | total time: 4.26m
+Step 00450/02750 ( 16.4%) | loss: 5.118282 | grad_norm: 0.5078 | lrm: 1.00 | dt: 592ms | tok/s: 221,483 | mfu: 7.64% | total time: 4.51m
+Step 00475/02750 ( 17.3%) | loss: 5.102416 | grad_norm: 0.5117 | lrm: 1.00 | dt: 596ms | tok/s: 219,782 | mfu: 7.58% | total time: 4.75m
+Step 00500/02750 ( 18.2%) | loss: 5.068970 | grad_norm: 0.5117 | lrm: 1.00 | dt: 567ms | tok/s: 230,977 | mfu: 7.97% | total time: 5.00m
+Step 00525/02750 ( 19.1%) | loss: 5.091487 | grad_norm: 0.5273 | lrm: 1.00 | dt: 586ms | tok/s: 223,532 | mfu: 7.71% | total time: 5.25m
+Step 00550/02750 ( 20.0%) | loss: 5.037986 | grad_norm: 0.6367 | lrm: 1.00 | dt: 594ms | tok/s: 220,625 | mfu: 7.61% | total time: 5.50m
+Step 00575/02750 ( 20.9%) | loss: 5.038032 | grad_norm: 0.5156 | lrm: 1.00 | dt: 604ms | tok/s: 216,976 | mfu: 7.48% | total time: 5.75m
+Step 00600/02750 ( 21.8%) | loss: 5.001117 | grad_norm: 0.5664 | lrm: 1.00 | dt: 567ms | tok/s: 231,261 | mfu: 7.98% | total time: 6.00m
+Step 00625/02750 ( 22.7%) | loss: 5.012084 | grad_norm: 0.5352 | lrm: 1.00 | dt: 613ms | tok/s: 213,733 | mfu: 7.37% | total time: 6.25m
+Step 00650/02750 ( 23.6%) | loss: 4.991629 | grad_norm: 0.4883 | lrm: 1.00 | dt: 570ms | tok/s: 230,052 | mfu: 7.93% | total time: 6.50m
+Step 00675/02750 ( 24.5%) | loss: 4.985223 | grad_norm: 0.4844 | lrm: 1.00 | dt: 602ms | tok/s: 217,657 | mfu: 7.51% | total time: 6.74m
+Step 00700/02750 ( 25.5%) | loss: 4.990807 | grad_norm: 0.4082 | lrm: 1.00 | dt: 546ms | tok/s: 240,243 | mfu: 8.29% | total time: 6.99m
+Step 00725/02750 ( 26.4%) | loss: 4.920773 | grad_norm: 0.6094 | lrm: 1.00 | dt: 596ms | tok/s: 220,049 | mfu: 7.59% | total time: 7.24m
+Step 00750/02750 ( 27.3%) | loss: 4.910101 | grad_norm: 0.5547 | lrm: 1.00 | dt: 607ms | tok/s: 216,031 | mfu: 7.45% | total time: 7.49m
+Step 00775/02750 ( 28.2%) | loss: 4.915820 | grad_norm: 0.5000 | lrm: 1.00 | dt: 557ms | tok/s: 235,395 | mfu: 8.12% | total time: 7.74m
+Step 00800/02750 ( 29.1%) | loss: 4.902419 | grad_norm: 0.4805 | lrm: 1.00 | dt: 625ms | tok/s: 209,642 | mfu: 7.23% | total time: 7.99m
+Step 00825/02750 ( 30.0%) | loss: 4.867422 | grad_norm: 0.5508 | lrm: 1.00 | dt: 768ms | tok/s: 170,682 | mfu: 5.89% | total time: 8.24m
+Step 00850/02750 ( 30.9%) | loss: 4.914958 | grad_norm: 0.5547 | lrm: 1.00 | dt: 638ms | tok/s: 205,497 | mfu: 7.09% | total time: 8.49m
+Step 00875/02750 ( 31.8%) | loss: 4.908457 | grad_norm: 0.5508 | lrm: 1.00 | dt: 614ms | tok/s: 213,565 | mfu: 7.37% | total time: 8.74m
+Step 00900/02750 ( 32.7%) | loss: 4.857657 | grad_norm: 0.5469 | lrm: 1.00 | dt: 614ms | tok/s: 213,362 | mfu: 7.36% | total time: 8.99m
+Step 00925/02750 ( 33.6%) | loss: 4.879841 | grad_norm: 0.7305 | lrm: 1.00 | dt: 586ms | tok/s: 223,662 | mfu: 7.71% | total time: 9.23m
+Step 00950/02750 ( 34.5%) | loss: 4.850445 | grad_norm: 0.6484 | lrm: 1.00 | dt: 616ms | tok/s: 212,726 | mfu: 7.34% | total time: 9.48m
+Step 00975/02750 ( 35.5%) | loss: 4.857984 | grad_norm: 0.6055 | lrm: 1.00 | dt: 562ms | tok/s: 233,377 | mfu: 8.05% | total time: 9.73m
+Step 01000/02750 ( 36.4%) | loss: 4.823654 | grad_norm: 0.4688 | lrm: 1.00 | dt: 659ms | tok/s: 198,903 | mfu: 6.86% | total time: 9.98m
+Step 01025/02750 ( 37.3%) | loss: 4.828485 | grad_norm: 0.6719 | lrm: 1.00 | dt: 550ms | tok/s: 238,127 | mfu: 8.21% | total time: 10.23m
+Step 01050/02750 ( 38.2%) | loss: 4.813954 | grad_norm: 0.6719 | lrm: 1.00 | dt: 645ms | tok/s: 203,283 | mfu: 7.01% | total time: 10.48m
+Step 01075/02750 ( 39.1%) | loss: 4.796425 | grad_norm: 0.6445 | lrm: 1.00 | dt: 571ms | tok/s: 229,414 | mfu: 7.91% | total time: 10.73m
+Step 01100/02750 ( 40.0%) | loss: 4.785570 | grad_norm: 0.5273 | lrm: 1.00 | dt: 602ms | tok/s: 217,562 | mfu: 7.50% | total time: 10.98m
+Step 01125/02750 ( 40.9%) | loss: 4.828672 | grad_norm: 0.5625 | lrm: 1.00 | dt: 553ms | tok/s: 237,115 | mfu: 8.18% | total time: 11.23m
+Step 01150/02750 ( 41.8%) | loss: 4.813891 | grad_norm: 0.7148 | lrm: 1.00 | dt: 574ms | tok/s: 228,448 | mfu: 7.88% | total time: 11.48m
+Step 01175/02750 ( 42.7%) | loss: 4.776399 | grad_norm: 0.7305 | lrm: 1.00 | dt: 596ms | tok/s: 219,823 | mfu: 7.58% | total time: 11.72m
+Step 01200/02750 ( 43.6%) | loss: 4.774784 | grad_norm: 0.5391 | lrm: 1.00 | dt: 608ms | tok/s: 215,519 | mfu: 7.43% | total time: 11.97m
+Step 01225/02750 ( 44.5%) | loss: 4.882147 | grad_norm: 1.6172 | lrm: 1.00 | dt: 564ms | tok/s: 232,514 | mfu: 8.02% | total time: 12.22m
+Step 01250/02750 ( 45.5%) | loss: 4.775390 | grad_norm: 0.8477 | lrm: 1.00 | dt: 603ms | tok/s: 217,321 | mfu: 7.50% | total time: 12.47m
+Step 01275/02750 ( 46.4%) | loss: 4.749344 | grad_norm: 0.5742 | lrm: 1.00 | dt: 549ms | tok/s: 238,544 | mfu: 8.23% | total time: 12.72m
+Step 01300/02750 ( 47.3%) | loss: 4.784601 | grad_norm: 0.7812 | lrm: 1.00 | dt: 581ms | tok/s: 225,604 | mfu: 7.78% | total time: 12.96m
+Step 01325/02750 ( 48.2%) | loss: 4.773439 | grad_norm: 0.5508 | lrm: 1.00 | dt: 520ms | tok/s: 252,266 | mfu: 8.70% | total time: 13.21m
+Step 01350/02750 ( 49.1%) | loss: 4.693900 | grad_norm: 0.5586 | lrm: 1.00 | dt: 618ms | tok/s: 212,155 | mfu: 7.32% | total time: 13.46m
+Step 01375/02750 ( 50.0%) | loss: 4.690562 | grad_norm: 0.5625 | lrm: 1.00 | dt: 599ms | tok/s: 218,956 | mfu: 7.55% | total time: 13.71m
+Step 01400/02750 ( 50.9%) | loss: 4.717808 | grad_norm: 0.4961 | lrm: 1.00 | dt: 648ms | tok/s: 202,333 | mfu: 6.98% | total time: 13.95m
+Step 01425/02750 ( 51.8%) | loss: 4.704628 | grad_norm: 0.5391 | lrm: 1.00 | dt: 577ms | tok/s: 227,008 | mfu: 7.83% | total time: 14.21m
+Step 01450/02750 ( 52.7%) | loss: 4.700523 | grad_norm: 0.7422 | lrm: 1.00 | dt: 629ms | tok/s: 208,272 | mfu: 7.18% | total time: 14.46m
+Step 01475/02750 ( 53.6%) | loss: 4.684030 | grad_norm: 0.9570 | lrm: 1.00 | dt: 605ms | tok/s: 216,774 | mfu: 7.48% | total time: 14.71m
+Step 01500/02750 ( 54.5%) | loss: 4.699615 | grad_norm: 0.6680 | lrm: 1.00 | dt: 573ms | tok/s: 228,842 | mfu: 7.89% | total time: 14.96m
+Step 01525/02750 ( 55.5%) | loss: 4.665519 | grad_norm: 0.6719 | lrm: 1.00 | dt: 689ms | tok/s: 190,240 | mfu: 6.56% | total time: 15.21m
+Step 01550/02750 ( 56.4%) | loss: 4.675776 | grad_norm: 0.9844 | lrm: 1.00 | dt: 579ms | tok/s: 226,331 | mfu: 7.81% | total time: 15.46m
+Step 01575/02750 ( 57.3%) | loss: 4.706174 | grad_norm: 0.6250 | lrm: 1.00 | dt: 587ms | tok/s: 223,295 | mfu: 7.70% | total time: 15.71m
+Step 01600/02750 ( 58.2%) | loss: 4.658192 | grad_norm: 0.5469 | lrm: 1.00 | dt: 589ms | tok/s: 222,533 | mfu: 7.68% | total time: 15.96m
+Step 01625/02750 ( 59.1%) | loss: 4.668029 | grad_norm: 0.6133 | lrm: 1.00 | dt: 583ms | tok/s: 224,953 | mfu: 7.76% | total time: 16.21m
+Step 01650/02750 ( 60.0%) | loss: 4.676028 | grad_norm: 0.6875 | lrm: 1.00 | dt: 624ms | tok/s: 209,889 | mfu: 7.24% | total time: 16.46m
+Step 01675/02750 ( 60.9%) | loss: 4.654400 | grad_norm: 0.6211 | lrm: 1.00 | dt: 660ms | tok/s: 198,665 | mfu: 6.85% | total time: 16.71m
+Step 01700/02750 ( 61.8%) | loss: 4.669185 | grad_norm: 0.6914 | lrm: 1.00 | dt: 537ms | tok/s: 244,114 | mfu: 8.42% | total time: 16.96m
+Step 01725/02750 ( 62.7%) | loss: 4.611756 | grad_norm: 0.8242 | lrm: 1.00 | dt: 786ms | tok/s: 166,678 | mfu: 5.75% | total time: 17.21m
+Step 01750/02750 ( 63.6%) | loss: 4.681288 | grad_norm: 0.5898 | lrm: 1.00 | dt: 609ms | tok/s: 215,326 | mfu: 7.43% | total time: 17.45m
+Step 01775/02750 ( 64.5%) | loss: 4.625097 | grad_norm: 0.7148 | lrm: 1.00 | dt: 541ms | tok/s: 242,323 | mfu: 8.36% | total time: 17.70m
+Step 01800/02750 ( 65.5%) | loss: 4.619715 | grad_norm: 0.6172 | lrm: 1.00 | dt: 588ms | tok/s: 222,993 | mfu: 7.69% | total time: 17.95m
+Step 01825/02750 ( 66.4%) | loss: 4.632008 | grad_norm: 0.8203 | lrm: 1.00 | dt: 644ms | tok/s: 203,629 | mfu: 7.02% | total time: 18.20m
+Step 01850/02750 ( 67.3%) | loss: 4.627492 | grad_norm: 0.6250 | lrm: 1.00 | dt: 576ms | tok/s: 227,432 | mfu: 7.84% | total time: 18.45m
+Step 01875/02750 ( 68.2%) | loss: 4.613617 | grad_norm: 0.6172 | lrm: 1.00 | dt: 593ms | tok/s: 220,862 | mfu: 7.62% | total time: 18.70m
+Step 01900/02750 ( 69.1%) | loss: 4.616335 | grad_norm: 0.6641 | lrm: 1.00 | dt: 602ms | tok/s: 217,799 | mfu: 7.51% | total time: 18.95m
+Step 01925/02750 ( 70.0%) | loss: 4.620526 | grad_norm: 0.7461 | lrm: 1.00 | dt: 604ms | tok/s: 217,152 | mfu: 7.49% | total time: 19.20m
+Step 01950/02750 ( 70.9%) | loss: 4.608899 | grad_norm: 0.7070 | lrm: 1.00 | dt: 642ms | tok/s: 204,295 | mfu: 7.05% | total time: 19.45m
+Step 01975/02750 ( 71.8%) | loss: 4.590106 | grad_norm: 0.6367 | lrm: 1.00 | dt: 585ms | tok/s: 223,956 | mfu: 7.72% | total time: 19.70m
+Step 02000/02750 ( 72.7%) | loss: 4.606453 | grad_norm: 0.6797 | lrm: 1.00 | dt: 602ms | tok/s: 217,805 | mfu: 7.51% | total time: 19.94m
+Step 02025/02750 ( 73.6%) | loss: 4.560553 | grad_norm: 0.6289 | lrm: 1.00 | dt: 573ms | tok/s: 228,878 | mfu: 7.89% | total time: 20.19m
+Step 02050/02750 ( 74.5%) | loss: 4.562734 | grad_norm: 0.8984 | lrm: 1.00 | dt: 557ms | tok/s: 235,349 | mfu: 8.12% | total time: 20.44m
+Step 02075/02750 ( 75.5%) | loss: 4.580980 | grad_norm: 0.6758 | lrm: 1.00 | dt: 567ms | tok/s: 231,356 | mfu: 7.98% | total time: 20.69m
+Step 02100/02750 ( 76.4%) | loss: 4.548635 | grad_norm: 0.5430 | lrm: 1.00 | dt: 591ms | tok/s: 221,817 | mfu: 7.65% | total time: 20.94m
+Step 02125/02750 ( 77.3%) | loss: 4.560502 | grad_norm: 0.5859 | lrm: 1.00 | dt: 661ms | tok/s: 198,203 | mfu: 6.84% | total time: 21.19m
+Step 02150/02750 ( 78.2%) | loss: 4.543259 | grad_norm: 0.6719 | lrm: 1.00 | dt: 686ms | tok/s: 191,204 | mfu: 6.59% | total time: 21.44m
+Step 02175/02750 ( 79.1%) | loss: 4.543407 | grad_norm: 0.5977 | lrm: 1.00 | dt: 624ms | tok/s: 209,979 | mfu: 7.24% | total time: 21.69m
+Step 02200/02750 ( 80.0%) | loss: 4.598628 | grad_norm: 0.5742 | lrm: 1.00 | dt: 557ms | tok/s: 235,336 | mfu: 8.12% | total time: 21.94m
+Step 02225/02750 ( 80.9%) | loss: 4.543249 | grad_norm: 0.6562 | lrm: 0.95 | dt: 561ms | tok/s: 233,806 | mfu: 8.06% | total time: 22.19m
+Step 02250/02750 ( 81.8%) | loss: 4.594942 | grad_norm: 0.6992 | lrm: 0.91 | dt: 597ms | tok/s: 219,660 | mfu: 7.58% | total time: 22.44m
+Step 02275/02750 ( 82.7%) | loss: 4.520637 | grad_norm: 0.6367 | lrm: 0.86 | dt: 584ms | tok/s: 224,423 | mfu: 7.74% | total time: 22.69m
+Step 02300/02750 ( 83.6%) | loss: 4.537751 | grad_norm: 0.6211 | lrm: 0.82 | dt: 563ms | tok/s: 232,968 | mfu: 8.04% | total time: 22.94m
+Step 02325/02750 ( 84.5%) | loss: 4.500664 | grad_norm: 0.6250 | lrm: 0.77 | dt: 537ms | tok/s: 244,122 | mfu: 8.42% | total time: 23.19m
+Step 02350/02750 ( 85.5%) | loss: 4.511080 | grad_norm: 0.7109 | lrm: 0.73 | dt: 776ms | tok/s: 168,989 | mfu: 5.83% | total time: 23.44m
+Step 02375/02750 ( 86.4%) | loss: 4.483740 | grad_norm: 0.5859 | lrm: 0.68 | dt: 595ms | tok/s: 220,111 | mfu: 7.59% | total time: 23.69m
+Step 02400/02750 ( 87.3%) | loss: 4.486573 | grad_norm: 0.5352 | lrm: 0.64 | dt: 674ms | tok/s: 194,494 | mfu: 6.71% | total time: 23.94m
+Step 02425/02750 ( 88.2%) | loss: 4.432433 | grad_norm: 0.5273 | lrm: 0.59 | dt: 573ms | tok/s: 228,793 | mfu: 7.89% | total time: 24.19m
+Step 02450/02750 ( 89.1%) | loss: 4.418317 | grad_norm: 0.5977 | lrm: 0.55 | dt: 676ms | tok/s: 193,830 | mfu: 6.69% | total time: 24.44m
+Step 02475/02750 ( 90.0%) | loss: 4.436085 | grad_norm: 0.7812 | lrm: 0.50 | dt: 582ms | tok/s: 225,339 | mfu: 7.77% | total time: 24.69m
+Step 02500/02750 ( 90.9%) | loss: 4.474049 | grad_norm: 0.6562 | lrm: 0.45 | dt: 552ms | tok/s: 237,394 | mfu: 8.19% | total time: 24.93m
+Step 02525/02750 ( 91.8%) | loss: 4.425726 | grad_norm: 0.6562 | lrm: 0.41 | dt: 635ms | tok/s: 206,506 | mfu: 7.12% | total time: 25.18m
+Step 02550/02750 ( 92.7%) | loss: 4.427526 | grad_norm: 0.5898 | lrm: 0.36 | dt: 597ms | tok/s: 219,655 | mfu: 7.58% | total time: 25.43m
+Step 02575/02750 ( 93.6%) | loss: 4.395864 | grad_norm: 0.3945 | lrm: 0.32 | dt: 557ms | tok/s: 235,494 | mfu: 8.12% | total time: 25.68m
+Step 02600/02750 ( 94.5%) | loss: 4.365917 | grad_norm: 0.4688 | lrm: 0.27 | dt: 580ms | tok/s: 226,074 | mfu: 7.80% | total time: 25.92m
+Step 02625/02750 ( 95.5%) | loss: 4.385014 | grad_norm: 0.4395 | lrm: 0.23 | dt: 582ms | tok/s: 225,076 | mfu: 7.76% | total time: 26.16m
+Step 02650/02750 ( 96.4%) | loss: 4.353806 | grad_norm: 0.3691 | lrm: 0.18 | dt: 532ms | tok/s: 246,385 | mfu: 8.50% | total time: 26.41m
+Step 02675/02750 ( 97.3%) | loss: 4.351131 | grad_norm: 0.3633 | lrm: 0.14 | dt: 601ms | tok/s: 218,163 | mfu: 7.52% | total time: 26.66m
+Step 02700/02750 ( 98.2%) | loss: 4.366484 | grad_norm: 0.4883 | lrm: 0.09 | dt: 654ms | tok/s: 200,518 | mfu: 6.92% | total time: 26.91m
+Step 02725/02750 ( 99.1%) | loss: 4.362892 | grad_norm: 0.2812 | lrm: 0.05 | dt: 571ms | tok/s: 229,560 | mfu: 7.92% | total time: 27.16m
+Step 02749/02750 (100.0%) | loss: 4.352296 | grad_norm: 0.3730 | lrm: 0.00 | dt: 620ms | tok/s: 211,313 | mfu: 7.29% | total time: 27.40m
+Step 02749 | val/text_ce: 4.3247 | val/bpb: 1.4122
+
+================================================================================
+Training complete!
+================================================================================
+
+
+================================================================================
+✓ train_text completed
+================================================================================
+[rank0]:[W726 17:51:45.555113144 ProcessGroupNCCL.cpp:1538] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
