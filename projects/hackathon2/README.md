@@ -12,3 +12,5 @@ Current experiments:
 
 - `a1_mqa`: standard multi-query attention with one KV head and separate K/V
   projections.
+- `a2_shared_kv`: strict one-head Shared-KV attention with `K=V` and inverse
+  RoPE on the attention output.
